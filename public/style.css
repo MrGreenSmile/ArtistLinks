@@ -1,7 +1,17 @@
+body{
+    scrollbar-width:none;
+}
 h1{
     color:#FFA500;
 }
+.recomm_contain{
+    padding:10px;
+    margin-bottom:10px;
+    border:#ff7300 3px solid;
+    border-radius:10px;
 
+    position:relative;
+}
 
 .cell{
     height:75px;

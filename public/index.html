@@ -10,7 +10,14 @@
 <body>
 <h1>Artists Links</h1>
 
-<div id="main_container"></div>
+<div class="recomm_contain">
+    <h2>Recommanding Now</h2>
+    <div id="recom_container"></div>
+</div>
+<div class="main_container">
+    <div id="main_container"></div>
+</div>
+
 
 
 
@@ -40,11 +47,8 @@
         cell_bio_cell.appendChild(cell_bio_link)
         cell.appendChild(cell_bio_cell)
     }
-
-    let main_cont = document.getElementById("main_container")
-
-    for(var k=0; k<data.length; k++){
-        let temp_data = data[k]
+    function ea_cell(data){
+        let temp_data = data
 
         let cell = document.createElement('div')
         cell.className = "cell"
@@ -52,7 +56,7 @@
         cell_name.className = "cell_name"
         cell_name.innerText = temp_data.name
         let cell_jpname = document.createElement('span')
-        cell_jpname.innerText = temp_data.name_jp
+        cell_jpname.innerText = temp_data.name_orig
         cell_name.appendChild(cell_jpname)
         cell.appendChild(cell_name)
 
@@ -86,7 +90,22 @@
         }
         
         cell.appendChild(cell_bio)
-        main_cont.appendChild(cell)
+
+        return cell
+    }
+    function getRandomInt(min, max) {
+        min = Math.ceil(min);
+        max = Math.floor(max);
+        return Math.floor(Math.random() * (max - min)) + min;
+    }
+
+    let recom_cont = document.getElementById("recom_container")
+    recom_cont.appendChild(ea_cell(data[getRandomInt(0, data.length)]))
+
+    let main_cont = document.getElementById("main_container")
+
+    for(var k=0; k<data.length; k++){
+        main_cont.appendChild(ea_cell(data[k]))
     }
 </script>
 </body>
