@@ -14,9 +14,26 @@
 <title>Artists Links</title>
 </head>
 <body>
+<div id="main-container"></div>
 
 
 <img src="https://pbs.twimg.com/media/HYHKW8yawAANv1f?format=jpg&name=4096x4096">
 <img src="https://i.pximg.net/img-original/img/2023/09/21/19/48/42/111912028_p0.png">
+
+
+<script src="./stared.js"></script>
+<script>
+    //console.log(my_pick)
+    let container = document.getElementById("main-container")
+
+    for(i=0; i<my_pick.length; i++){
+        let img_cont = document.createElement('div')
+        let img_ea = document.createElement('img')
+        img_ea.src = my_pick[i]
+
+        img_cont.appendChild(img_ea)
+        container.appendChild(img_cont)
+    }
+</script>
 </body>
 </html>
