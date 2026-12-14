@@ -35,6 +35,9 @@
          : key === "skeb" ? "https://skeb.jp/@" + link
          : key === "fantia" ? "https://fantia.jp/fanclubs/" + link
          : key === "wix" ? "https://" + link[0] + ".wixsite.com/" + link[1]
+         : key === "carrd" ? "https://" + link + ".carrd.co/#"
+         : key === "patreon" ? "https://www.patreon.com/cw/" + link
+         : key === "booth" ? "https://" + link + ".booth.pm"
          : null
 
         let cell_bio_cell = document.createElement('div')
@@ -54,7 +57,7 @@
         let cell = document.createElement('div')
         cell.className = "cell"
         let cell_name = document.createElement('div')
-        cell_name.className = "cell_name"
+        cell_name.className = temp_data["r18"] ? "cell_name r18" : "cell_name"
         cell_name.innerText = temp_data.name
         let cell_jpname = document.createElement('span')
         cell_jpname.innerText = temp_data.name_orig
@@ -66,6 +69,8 @@
 
         if("lit_link" in temp_data){ 
             bio_cell(cell_bio, temp_data["lit_link"], "lit_link")
+        }if("carrd" in temp_data){ 
+            bio_cell(cell_bio, temp_data["carrd"], "carrd")
         }if("wix" in temp_data){ 
             bio_cell(cell_bio, temp_data["wix"], "wix")
         }if("pixiv" in temp_data){
@@ -86,8 +91,12 @@
             bio_cell(cell_bio, temp_data["insta"], "insta")
         }if("fantia" in temp_data){
             bio_cell(cell_bio, temp_data["fantia"], "fantia")
+        }if("patreon" in temp_data){
+            bio_cell(cell_bio, temp_data["patreon"], "patreon")
         }if("skeb" in temp_data){
             bio_cell(cell_bio, temp_data["skeb"], "skeb")
+        }if("booth" in temp_data){
+            bio_cell(cell_bio, temp_data["booth"], "booth")
         }
         
         cell.appendChild(cell_bio)
